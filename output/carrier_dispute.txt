@@ -6,10 +6,10 @@ We dispute these charges:
 
 - INV0045, order SS1042: Invoiced $255.00 against contract $120.00. Disputed $135.00
 - INV0037, order SS1034: Billed $121.00 for a cancelled order. Disputed $121.00
-- INV0024, order SS1022: Second bill of $120.00 (contract $120.00). Disputed $120.00
-- INV0048, order SS1044: Second bill of $120.00 (contract $120.00). Disputed $120.00
+- INV0024, order SS1022: Second bill of $120.00 (contract $120.00), repeats INV0023. Disputed $120.00
+- INV0048, order SS1044: Second bill of $120.00 (contract $120.00), repeats INV0047. Disputed $120.00
 - INV0055, order SS1051: Billed $120.00 for a cancelled order. Disputed $120.00
-- INV0060, order SS1055: Second bill of $120.00 (contract $120.00). Disputed $120.00
+- INV0060, order SS1055: Second bill of $120.00 (contract $120.00), repeats INV0059. Disputed $120.00
 - INV0007, order SS1007: Invoiced $200.00 against contract $120.00. Disputed $80.00
 - INV0030, order SS1028: Invoiced $200.00 against contract $120.00. Disputed $80.00
 - INV0061, order SS1056: Invoiced $200.00 against contract $120.00. Disputed $80.00

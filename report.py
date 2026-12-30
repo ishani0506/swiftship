@@ -2,7 +2,7 @@
 import os
 import re
 from datetime import datetime
-from pipeline import CONTRACT, connect, load, reconcile, totals, money
+from pipeline import AS_OF, CONTRACT, connect, load, reconcile, totals, money
 
 def build(db):
     ex = reconcile(db)
@@ -25,6 +25,11 @@ def build(db):
             cause = f"No tracking update since {ev[-1]['ts']}."
         else:
             cause = "Tracking does not show when the delay started."
+        if x["type"] == "SLA breach":
+            done = next((e["ts"] for e in ev if e["status"] == "Delivered"), None)
+            end = datetime.fromisoformat(done) if done else AS_OF
+            hours = (end - datetime.fromisoformat(o["promised"])).total_seconds() / 3600
+            cause += f" It was {hours:.0f} hours " + ("late." if done else "overdue at the time of this report.")
         cause += " The reason is not in the data."
         causes += (f"\n## {x['order_id']}: {x['type']}, {money(x['usd'])}\n{x['why']}.\n{cause}\n\n"
                    f"- Tracking: {track or 'none'}\n- Invoiced: {bill or 'none'}\n"
@@ -33,9 +38,15 @@ def build(db):
     over = [x for x in ex if x["type"] == "Billing overcharge"]
     carrier = totals(over, "carrier")[0][0]
     lines = [x for x in over if x["carrier"] == carrier]
+    def reason(x):
+        if not x["why"].startswith("Second bill"):
+            return x["why"]
+        first = db.execute("SELECT invoice_id FROM invoices WHERE order_id=? AND type='carrier_charge' "
+                           "ORDER BY date, invoice_id", (x["order_id"],)).fetchone()["invoice_id"]
+        return f"{x['why']}, repeats {first}"
     dispute = (f"Subject: Billing dispute, {money(sum(x['usd'] for x in lines))} ({carrier})\n\n"
         f"Hello {carrier} billing team,\n\nWe dispute these charges:\n\n"
-        + "".join(f"- {x['ref']}, order {x['order_id']}: {x['why']}. Disputed {money(x['usd'])}\n" for x in lines)
+        + "".join(f"- {x['ref']}, order {x['order_id']}: {reason(x)}. Disputed {money(x['usd'])}\n" for x in lines)
         + "\nPlease issue a credit note or send proof of the charge within 7 days.\n\nSwiftShip Accounts\n")
     late = next(x for x in ex if x["type"] == "SLA breach" and x["tier"] == "Enterprise")
     update = (f"Subject: Update on order {late['order_id']}\n\nHello {one(late['order_id'])['customer']},\n\n"
