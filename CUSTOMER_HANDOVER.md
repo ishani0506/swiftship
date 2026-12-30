@@ -12,12 +12,14 @@ Prepared for the VP of Operations. The numbers below rely on fictional sample da
 
 BLUE accounts for \$2,908.50, more than half of the total.
 
-From this month's sample data, we can challenge or hold up to \$2,281.00 in bills (\$1,631.00 + \$650.00), and avoid up to \$3,037.50 in late delivery penalties (\$2,935.00 + \$102.50) in subsequent months. It is important to note that these values represent the maximum amounts, we can avoid, not actual savings. Also, penalties already incurred may still be charged.
+From this month's sample data, we can challenge or hold up to \$2,281.00 in bills (\$1,631.00 + \$650.00), and avoid up to \$3,037.50 in late delivery penalties (\$2,935.00 + \$102.50) in subsequent months. It is important to note that these values represent the maximum amounts, we can avoid, not actual savings. Also, penalties already incurred may still be charged. In total, the monthly opportunity is up to \$5,318.50, based on one month of sample data.
 
 ## Three fixes worth the most
 1. Cut late BLUE deliveries: \$1,740.00.
 2. Cut late FEDX deliveries: \$795.00.
-3. Do not pay bills without order (\$650.00) and do not pay duplicates (also \$650.00).
+3. Do not pay bills without an order: \$650.00.
+
+Blocking duplicate bills is also worth \$650.00 which has already been counted in carrier overcharges.
 
 Assumed rate, penalty and exchange rate values: shipment cost BLUE \$120, DHL \$150, FEDX \$140, late delivery penalty 10% (Enterprise), 5% (Standard), 1 USD = 83 INR.
 
@@ -45,7 +47,7 @@ Today, the system works by manually importing updated files. It doesn’t provid
 
 **Set-aside (quarantined) records pile up**
 1. Operations: open "Quarantined records and reasons" each morning.
-2. Classify them by date, amount, currency and ID containing different data.
+2. Group them by the reason shown (date, amount, currency or repeated ID).
 3. Ask sending system to correct them. Do not guess values.
 4. IT: Replace records in the source file, start the app and make sure number decreases.
 5. If more than 5% of records are set aside stop using data from that batch and let IT know.
@@ -56,6 +58,6 @@ Today, the system works by manually importing updated files. It doesn’t provid
 |---|---|---|
 | Late delivery rate | 26.3% | under 15% |
 | Disputable or unmatched bills paid | not tracked | 0 |
-| Amount credited back in disputes | Not tracked | 60% or more |
+| Money credited back or withheld | \$0 | 60% or more of disputed amounts |
 | Silent shipments followed up on within 1 day | Not tracked | 100% |
 | Share of records set aside of records received | 1.1% | < 1% |
