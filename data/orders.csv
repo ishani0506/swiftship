@@ -1,0 +1,64 @@
+order_id,customer,tier,carrier,order_value,promised_date,status
+SS1001,Customer 01,Standard,DHL,4950,2026-12-09T12:00:00Z,Active
+SS1002,Customer 02,Standard,BLUE,3550,06/12/2026 07:00,Active
+SS1003,Customer 03,Enterprise,BLUE,4800,12 Dec 2026 16:00,Active
+SS1004,Customer 04,Standard,FEDX,3450,2026-12-09T10:00:00Z,Active
+SS1005,Customer 05,Standard,BLUE,4850,2026-12-23T15:00:00Z,Active
+SS1006,Customer 06,Enterprise,BLUE,4200,20/12/2026 16:00,Active
+SS1007,Customer 07,Standard,BLUE,2350,2026-12-27T18:00:00Z,Active
+SS1008,Customer 08,Standard,DHL,1550,24 Dec 2026 07:00,Active
+SS1009,Customer 09,Enterprise,FEDX,4350,07 Dec 2026 18:00,Active
+SS1010,Customer 10,Standard,DHL,2500,07/12/2026 07:00,Active
+SS1011,Customer 11,Standard,FEDX,2600,26 Dec 2026 13:00,Active
+SS1012,Customer 12,Enterprise,DHL,5700,06/12/2026 09:00,Active
+SS1013,Customer 13,Standard,BLUE,4300,19/12/2026 12:00,Active
+SS1014,Customer 14,Standard,DHL,3200,2026-12-16T16:00:00Z,Active
+SS1015,Customer 15,Enterprise,BLUE,1950,20/12/2026 15:00,Active
+SS1016,Customer 16,Standard,DHL,4050,09 Dec 2026 17:00,Active
+SS1017,Customer 17,Standard,DHL,3300,2026-12-17T12:00:00Z,Cancelled
+SS1018,Customer 18,Enterprise,BLUE,2100,11/12/2026 07:00,Active
+SS1019,Customer 19,Standard,,1400,09/12/2026 14:00,Active
+SS1020,Customer 20,Standard,FEDX,4650,13/12/2026 11:00,Active
+SS1021,Customer 21,Enterprise,BLUE,5550,09/12/2026 07:00,Active
+SS1022,Customer 22,Standard,BLUE,1700,21 Dec 2026 11:00,Active
+SS1023,Customer 23,Standard,DHL,5700,2026-12-10T11:00:00Z,Active
+SS1024,Customer 24,Enterprise,BLUE,5500,2026-12-12T12:00:00Z,Active
+SS1025,Customer 25,Standard,DHL,2000,20 Dec 2026 10:00,Active
+SS1026,Customer 26,Standard,BLUE,2050,30/12/2026 14:00,Active
+SS1027,Customer 27,Enterprise,DHL,5900,25 Dec 2026 11:00,Active
+SS1028,Customer 28,Standard,BLUE,4850,18/12/2026 18:00,Active
+SS1029,Customer 29,Standard,FEDX,1600,2026-12-10T08:00:00Z,Active
+SS1030,Customer 30,Enterprise,DHL,1750,26 Dec 2026 11:00,Active
+SS1031,Customer 31,Standard,FEDX,2000,2026-12-09T12:00:00Z,Active
+SS1032,Customer 32,Standard,DHL,3450,2026-12-13T14:00:00Z,Active
+SS1033,Customer 33,Enterprise,DHL,4200,2026-12-21T08:00:00Z,Active
+SS1034,Customer 34,Standard,BLUE,5400,2026-12-20T15:00:00Z,Cancelled
+SS1035,Customer 35,Standard,FEDX,4350,21/12/2026 14:00,Active
+SS1036,Customer 36,Enterprise,FEDX,950,2026-12-19T14:00:00Z,Active
+SS1037,Customer 37,Standard,FEDX,4050,13 Dec 2026 13:00,Active
+SS1038,Customer 38,Standard,,3450,2026-12-19T08:00:00Z,Active
+SS1039,Customer 39,Enterprise,BLUE,2700,2026-12-11T16:00:00Z,Active
+SS1040,Customer 40,Standard,BLUE,3750,2026-12-13T08:00:00Z,Active
+SS1041,Customer 41,Standard,FEDX,3350,18/12/2026 14:00,Active
+SS1042,Customer 42,Enterprise,BLUE,3700,15/12/2026 14:00,Active
+SS1043,Customer 43,Standard,FEDX,5800,2026-12-07T07:00:00Z,Active
+SS1044,Customer 44,Standard,BLUE,2450,18/12/2026 16:00,Active
+SS1045,Customer 45,Enterprise,BLUE,3500,2026-12-27T08:00:00Z,Active
+SS1046,Customer 46,Standard,BLUE,3700,2026-12-13T07:00:00Z,Active
+SS1047,Customer 47,Standard,FEDX,1500,2026-12-27T09:00:00Z,Active
+SS1048,Customer 48,Enterprise,FEDX,2650,29/12/2026 09:00,Active
+SS1049,Customer 49,Standard,BLUE,5450,05 Dec 2026 06:00,Active
+SS1050,Customer 50,Standard,FEDX,5000,25/12/2026 12:00,Active
+SS1051,Customer 51,Enterprise,BLUE,4850,2026-12-27T17:00:00Z,Cancelled
+SS1052,Customer 52,Standard,BLUE,4800,05 Dec 2026 07:00,Active
+SS1053,Customer 53,Standard,FEDX,5050,17/12/2026 14:00,Active
+SS1054,Customer 54,Enterprise,BLUE,800,13/12/2026 13:00,Active
+SS1055,Customer 55,Standard,BLUE,800,16/12/2026 08:00,Active
+SS1056,Customer 56,Standard,BLUE,1700,13/12/2026 07:00,Active
+SS1057,Customer 57,Enterprise,,4150,2026-12-07T15:00:00Z,Active
+SS1058,Customer 58,Standard,BLUE,4750,14 Dec 2026 17:00,Active
+SS1059,Customer 59,Standard,FEDX,4150,21 Dec 2026 08:00,Active
+SS1060,Customer 60,Enterprise,FEDX,950,2026-12-12T07:00:00Z,Active
+SS1003,Customer 03,Enterprise,BLUE,4800,12 Dec 2026 16:00,Active
+SS1009,Customer 09,Enterprise,FEDX,4350,07 Dec 2026 18:00,Active
+SS1099,Customer 04,Standard,FEDX,3450,next Friday,Active

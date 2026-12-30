@@ -1,0 +1,9 @@
+Subject: Update on order SS1045
+
+Hello Customer 45,
+
+Your order SS1045 missed its promised time. Promised 2026-12-27T08:00:00+00:00; delivered 2026-12-28T14:00:00+00:00 (times in UTC).
+We are reviewing the cause with the carrier and will write to you again within 2 business days.
+We are sorry for the disruption.
+
+SwiftShip Operations
