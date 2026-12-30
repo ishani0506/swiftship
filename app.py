@@ -2,6 +2,7 @@ import pandas as pd
 import streamlit as st
 from pipeline import connect, load, reconcile, totals, money
 from report import build
+from audit import connect_audit, record, history
 
 st.set_page_config(page_title="SwiftShip money leaks", layout="wide")
 
@@ -52,6 +53,19 @@ if sel.selection.rows:
                 if key in d: d[key] = money(d[key])
         if data: col.json(data)
         else: col.write("No record found.")
+
+    x = rows[sel.selection.rows[0]]
+    st.markdown(f"**Action on {x['order_id']}: {x['type']}**")
+    for col, action in zip(st.columns(3), ("Approve Dispute", "Mark Resolved", "Escalate")):
+        blocked = action == "Approve Dispute" and not (x["ref"] and x["usd"])
+        if col.button(action, disabled=blocked):
+            record(connect_audit(), x, action)
+            st.success(f"Saved: {action} for {x['order_id']}")
+
+with st.expander("Audit log"):
+    entries = history(connect_audit())
+    if entries: st.dataframe(pd.DataFrame(entries), hide_index=True)
+    else: st.write("No actions recorded yet.")
 
 with st.expander("Quarantined records and reasons"):
     st.dataframe(pd.DataFrame(table("SELECT * FROM quarantine")), hide_index=True)
