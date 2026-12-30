@@ -50,6 +50,6 @@ if __name__ == "__main__":
     for key in ("type", "carrier", "fix"):
         print(key, [(k, money(v)) for k, v in totals(ex, key)][:6])
     print("quarantined", db.execute("SELECT count(*) FROM quarantine").fetchone()[0])
-bills = sum(x["usd"] for x in ex if x["type"] in ("Billing overcharge", "Orphan or conflict"))
-penalties = sum(x["usd"] for x in ex if x["type"] in ("SLA breach", "Stalled shipment"))
-print("BILLS", money(bills), "PENALTIES", money(penalties))
+    bills = sum(x["usd"] for x in ex if x["type"] in ("Billing overcharge", "Orphan or conflict"))
+    penalties = sum(x["usd"] for x in ex if x["type"] in ("SLA breach", "Stalled shipment"))
+    print("BILLS", money(bills), "PENALTIES", money(penalties))
