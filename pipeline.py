@@ -56,8 +56,12 @@ def load(db, folder="data"):
     files = [("orders", "orders.csv", order_row), ("events", "events.json", event_row),
              ("invoices", "invoices.csv", invoice_row)]
     for table, name, parse in files:
-        with open(f"{folder}/{name}", newline="") as f:
-            rows = json.load(f) if name.endswith("json") else list(csv.DictReader(f))
+        try:
+            with open(f"{folder}/{name}", newline="") as f:
+                rows = json.load(f) if name.endswith("json") else list(csv.DictReader(f))
+        except (ValueError, csv.Error) as e:
+            db.execute("INSERT OR IGNORE INTO quarantine VALUES (?,?,?)", (table, name, str(e)))
+            continue
         for r in rows:
             try:
                 new = parse(r)
