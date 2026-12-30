@@ -12,7 +12,7 @@ Prepared for the VP of Operations. The numbers below rely on fictional sample da
 
 BLUE accounts for \$2,908.50, more than half of the total.
 
-From this month's sample data, we can challenge or hold up to \$2,281.00 in bills (\$1,631.00 + \$650.00), and avoid up to \$3,037.50 in late delivery penalties (\$2,935.00 + \$102.50) in subsequent months. It is important to note that these values represent the maximum amounts, we can avoid, not actual savings. Also, penalties already incurred may still be charged. In total, the monthly opportunity is up to \$5,318.50, based on one month of sample data.
+From this month's sample data, we can challenge or hold up to \$2,281.00 in bills (\$1,631.00 + \$650.00), and avoid up to \$3,037.50 in late delivery penalties (\$2,935.00 + \$102.50) in subsequent months. It is important to note that these values represent the maximum amounts we can avoid and not the actual savings. Also, penalties already incurred may still be charged.
 
 ## Three fixes worth the most
 1. Cut late BLUE deliveries: \$1,740.00.
