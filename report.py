@@ -1,5 +1,7 @@
 """Writes root causes and the two emails straight from the database (no LLM)."""
 import os
+import re
+from datetime import datetime
 from pipeline import CONTRACT, connect, load, reconcile, totals, money
 
 def build(db):
@@ -37,10 +39,12 @@ def build(db):
         + "\nPlease issue a credit note or send proof of the charge within 7 days.\n\nSwiftShip Accounts\n")
     late = next(x for x in ex if x["type"] == "SLA breach" and x["tier"] == "Enterprise")
     update = (f"Subject: Update on order {late['order_id']}\n\nHello {one(late['order_id'])['customer']},\n\n"
-        f"Your order {late['order_id']} missed its promised time. {late['why']} (times in UTC).\n"
+        f"Your order {late['order_id']} missed its promised time. {late['why']} {late['why']}.\n"
         f"We are reviewing the cause with the carrier and will write to you again within 2 business days.\n"
         f"We are sorry for the disruption.\n\nSwiftShip Operations\n")
-    return {"root_causes.md": causes, "carrier_dispute.txt": dispute, "customer_update.txt": update}
+    pretty = lambda t: re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00",
+        lambda m: datetime.fromisoformat(m[0]).strftime("%d %b %Y, %H:%M UTC"), t)
+    return {"root_causes.md": pretty(causes), "carrier_dispute.txt": dispute, "customer_update.txt": pretty(update)}
 
 if __name__ == "__main__":
     db = connect(); load(db); os.makedirs("output", exist_ok=True)
