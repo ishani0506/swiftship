@@ -14,7 +14,17 @@ def build(db):
         bill = "; ".join(f"{r['invoice_id']} {money(r['usd'])}" for r in db.execute(
             "SELECT * FROM invoices WHERE order_id=? AND type='carrier_charge'", (x["order_id"],)))
         rate = CONTRACT.get(o.get("carrier"))
-        causes += (f"\n## {x['order_id']}: {x['type']}, {money(x['usd'])}\n{x['why']}.\n\n"
+        ev = db.execute("SELECT status, ts FROM events WHERE order_id=? ORDER BY ts",
+                        (x["order_id"],)).fetchall()
+        delayed = next((e["ts"] for e in ev if e["status"] == "Delayed"), None)
+        if delayed:
+            cause = f"The carrier reported a delay at {delayed}."
+        elif ev and ev[-1]["status"] != "Delivered":
+            cause = f"No tracking update since {ev[-1]['ts']}."
+        else:
+            cause = "Tracking does not show when the delay started."
+        cause += " The reason is not in the data."
+        causes += (f"\n## {x['order_id']}: {x['type']}, {money(x['usd'])}\n{x['why']}.\n{cause}\n\n"
                    f"- Tracking: {track or 'none'}\n- Invoiced: {bill or 'none'}\n"
                    f"- Contracted: {money(rate) if rate else 'unknown'}\n")
         if len(seen) == 3: break
