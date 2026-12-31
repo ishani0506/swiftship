@@ -2,6 +2,8 @@
 
 Live dashboard: https://swiftship-ps2zv73bcly7yk5uqp3i2m.streamlit.app/ 
 
+Walkthrough video: (https://drive.google.com/file/d/1Vs5Tviw6RGWvxbl0eCzZx3nDFk1Pr2tj/view?usp=drive_link)
+
     pip install -r requirements.txt
     python seed.py && python test_pipeline.py && python report.py
     streamlit run app.py
